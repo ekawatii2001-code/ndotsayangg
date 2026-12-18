@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi 1 Bulan Kita 💕</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        cute: ['Quicksand', 'sans-serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            300: '#7DD3FC',
+                            400: '#38BDF8',
+                            500: '#0284C7',
+                        },
+                        cream: {
+                            50: '#F8FAFC',
+                            100: '#F0F7FF',
+                            200: '#E0F2FE',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Background & Floating Animations */
+        body {
+            background: linear-gradient(135deg, #E0F2FE 0%, #F8FAFC 50%, #BAE6FD 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1E3A5F;
+        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Background & Floating Animations */
+        body {
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFFCF8 50%, #FFE4E9 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4A373C;
+        }
+
+        /* Floating Hearts Background */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.45;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Soft Card Glassmorphism */
+        .soft-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(186, 230, 253, 0.85);
+            box-shadow: 0 20px 45px -15px rgba(2, 132, 199, 0.14), 0 8px 20px -10px rgba(30, 58, 95, 0.06);
+        }
+
+        /* Section Transitions */
+        .section-fade {
+            animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Card Carousel Slide */
+        .card-pop {
+            animation: cardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateX(18px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        /* Custom Range Slider */
+        input[type="range"].cute-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 9999px;
+            background: #E0F2FE;
+            outline: none;
+        }
+
+        input[type="range"].cute-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38BDF8, #0284C7);
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"].cute-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"].cute-slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38BDF8, #0284C7);
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+
+        /* Radio Pill Selection */
+        .radio-option input:checked + label {
+            background: linear-gradient(135deg, #38BDF8, #0284C7);
+            color: white;
+            border-color: #0284C7;
+            box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-blush-500">
+
+    <!-- Floating Hearts & Sparkles Container -->
+    <div class="floating-bg" id="floatingBg" aria-hidden="true"></div>
+
+    <!-- Custom Toast Notification (replaces alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-4">
+        <div class="bg-[#1E3A5F] text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm font-medium">
+            <span id="toastIcon">✨</span>
+            <span id="toastMsg">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+        <div class="w-full max-w-xl mx-auto">
+
+            <!-- ========================================== -->
+            <!-- HERO / WELCOME SCREEN                      -->
+            <!-- ========================================== -->
+            <section id="welcomeSection" class="section-fade">
+                <div class="soft-card rounded-3xl p-8 sm:p-10 text-center">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 bg-blush-100 text-blush-500 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-6">
+                        <span>☁️</span>
+                        <span>Happy 1st Month Anniversary</span>
+                        <span>☁️</span>
+                    </div>
+
+                    <!-- Cute Illustration Badge -->
+                    <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-blush-100 to-cream-100 border-4 border-white shadow-md flex items-center justify-center text-5xl">
+                        💙
+                    </div>
+
+                    <!-- Script Header -->
+                    <p class="font-script text-4xl sm:text-5xl text-blush-500 mb-2 tracking-wide">
+                        1 Month With You
+                    </p>
+                    <h1 class="font-cute text-3xl sm:text-4xl font-bold text-[#1E3A5F] mb-4 leading-tight">
+                        Evaluasi 1 Bulan Kita
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-[#4B6B8A] text-base sm:text-lg leading-relaxed max-w-md mx-auto mb-8">
+                        Makasih ya udah nemenin 30 hari pertama yang seru banget. Yuk, kita review bareng!
+                    </p>
+
+                    <!-- Start Button -->
+                    <button id="startBtn" type="button"
+                        class="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-blush-400 to-blush-500 text-white font-cute font-bold text-lg shadow-lg shadow-blush-300/50 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 mx-auto">
+                        <span>Mulai Review</span>
+                        <span class="text-xl">→</span>
+                    </button>
+
+                    <p class="text-xs text-[#6B8BA8] mt-6">
+                        Dibuat khusus dengan penuh sayang 💙
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- SECTION 1: PERNYATAAN (CAROUSEL CARDS)     -->
+            <!-- ========================================== -->
+            <section id="statementsSection" class="hidden">
+                <!-- Top Navigation & Progress -->
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blush-500 bg-white/80 px-3 py-1 rounded-full border border-blush-100">
+                        Bagian 1 • Dari Aku
+                    </span>
+                    <span id="cardCounter" class="text-sm font-cute font-bold text-[#4B6B8A]">
+                        1 / 4
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-blush-100 rounded-full overflow-hidden mb-6">
+                    <div id="statementProgress" class="h-full bg-gradient-to-r from-blush-300 to-blush-500 rounded-full transition-all duration-500" style="width: 25%"></div>
+                </div>
+
+                <!-- Statement Card Container -->
+                <div id="statementCard" class="soft-card rounded-3xl p-7 sm:p-10 text-center card-pop">
+                    <div id="cardEmoji" class="w-20 h-20 mx-auto mb-5 rounded-3xl bg-gradient-to-br from-blush-50 to-cream-100 border border-blush-200 flex items-center justify-center text-4xl shadow-sm">
+                        🌈
+                    </div>
+
+                    <p id="cardTag" class="font-script text-3xl sm:text-4xl text-blush-500 mb-2 tracking-wide">
+                        Tentang Kebahagiaan
+                    </p>
+
+                    <blockquote id="cardText" class="text-[#1E3A5F] text-lg sm:text-xl leading-relaxed font-medium my-5 min-h-[120px] flex items-center justify-center">
+                        "Satu bulan ini rasanya cepat banget tapi penuh warna. Makasih ya udah jadi sumber bahagia aku selama 30 hari terakhir. Rasanya ringan dan nyaman banget jalanin hari-hari bareng kamu."
+                    </blockquote>
+
+                    <!-- Dot Indicators -->
+                    <div id="dotIndicators" class="flex items-center justify-center gap-2 mt-6 mb-8">
+                        <!-- Dots injected by JS -->
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between gap-3">
+                        <button id="prevCardBtn" type="button"
+                            class="flex-1 sm:flex-none px-5 py-3 rounded-full bg-blush-50 text-blush-500 font-cute font-bold border border-blush-200 hover:bg-blush-100 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                            ← Sebelumnya
+                        </button>
+
+                        <button id="nextCardBtn" type="button"
+                            class="flex-1 sm:flex-none px-7 py-3 rounded-full bg-gradient-to-r from-blush-400 to-blush-500 text-white font-cute font-bold shadow-md shadow-blush-300/40 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            Selanjutnya →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- SECTION 2: PERTANYAAN EVALUASI (FORM)      -->
+            <!-- ========================================== -->
+            <section id="formSection" class="hidden">
+                <!-- Header Badge -->
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blush-500 bg-white/80 px-3 py-1 rounded-full border border-blush-100">
+                        Bagian 2 • Giliran Kamu
+                    </span>
+                    <button id="backToStatementsBtn" type="button" class="text-xs font-semibold text-[#5B7A99] hover:text-blush-500 underline underline-offset-4">
+                        ← Baca ulang kartu
+                    </button>
+                </div>
+
+                <div class="soft-card rounded-3xl p-6 sm:p-9">
+                    <div class="text-center mb-8">
+                        <p class="font-script text-4xl text-blush-500 mb-1 tracking-wide">Mini Evaluation</p>
+                        <h2 class="font-cute text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
+                            Jawab Jujur & Santai Ya!
+                        </h2>
+                        <p class="text-sm text-[#4B6B8A] mt-2">
+                            Nggak ada jawaban salah kok, aku cuma pengen tahu isi hati kamu 💙
+                        </p>
+                    </div>
+
+                    <form id="evaluationForm" class="space-y-7">
+                        <!-- Q1: Rating Slider -->
+                        <div class="bg-cream-50/90 border border-blush-100 rounded-2xl p-5">
+                            <label for="ratingSlider" class="block font-cute font-bold text-[#1E3A5F] text-base mb-3">
+                                1. Dari skala 1 sampai 10, seberapa seru satu bulan pertama kita menurut kamu?
+                            </label>
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="ratingValue" class="text-3xl font-cute font-bold text-blush-500">10</span>
+                                <span id="ratingFeedback" class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#3B5978] border border-blush-100 shadow-sm">
+                                    <span>🥰</span>
+                                    <span>Seru banget pol!</span>
+                                </span>
+                            </div>
+                            <input type="range" id="ratingSlider" name="rating" min="1" max="10" value="10" class="cute-slider">
+                            <div class="flex justify-between text-xs text-[#6B8BA8] mt-2 font-medium">
+                                <span>1 (Biasa aja)</span>
+                                <span>10 (Best month!)</span>
+                            </div>
+                        </div>
+
+                        <!-- Q2: Textarea -->
+                        <div>
+                            <label for="qMoment" class="block font-cute font-bold text-[#1E3A5F] text-base mb-2">
+                                2. Momen apa selama sebulan ini yang paling bikin kamu senyum-senyum sendiri kalau diingat?
+                            </label>
+                            <textarea id="qMoment" name="moment" rows="3" required
+                                placeholder="Ceritain momen favorit kamu di sini..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#1E3A5F] placeholder-[#94ADC4] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Q3: Input Text -->
+                        <div>
+                            <label for="qMetaphor" class="block font-cute font-bold text-[#1E3A5F] text-base mb-2">
+                                3. Kalau hubungan kita selama sebulan ini adalah sebuah lagu atau makanan, menurut kamu apa?
+                            </label>
+                            <input type="text" id="qMetaphor" name="metaphor" required
+                                placeholder="Contoh: Es krim vanila / lagu cinta favorit..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#1E3A5F] placeholder-[#94ADC4] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all">
+                        </div>
+
+                        <!-- Q4: Textarea -->
+                        <div>
+                            <label for="qLittleThing" class="block font-cute font-bold text-[#1E3A5F] text-base mb-2">
+                                4. Apa hal kecil dari aku yang paling kamu suka selama sebulan ini?
+                            </label>
+                            <textarea id="qLittleThing" name="littleThing" rows="3" required
+                                placeholder="Tulis hal kecil yang paling kamu suka ya..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#1E3A5F] placeholder-[#94ADC4] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Q5: Textarea -->
+                        <div>
+                            <label for="qUncomfortable" class="block font-cute font-bold text-[#1E3A5F] text-base mb-2">
+                                5. Ada nggak sih hal yang bikin kamu ngerasa kurang nyaman, atau sesuatu yang pengen kamu bicarain biar ke depannya kita makin enak?
+                            </label>
+                            <textarea id="qUncomfortable" name="uncomfortable" rows="3" required
+                                placeholder="Boleh jujur banget, biar kita makin ngerti satu sama lain..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#1E3A5F] placeholder-[#94ADC4] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Q6: Radio Pill Choices -->
+                        <div>
+                            <p class="block font-cute font-bold text-[#1E3A5F] text-base mb-3">
+                                6. Kira-kira, aku perlu tambahin porsi manja atau kurangin nih buat bulan depan?
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="radio-option">
+                                    <input type="radio" id="manja1" name="manja" value="Tambah terus!" class="hidden" checked>
+                                    <label for="manja1" class="block text-center px-4 py-3 rounded-2xl border border-blush-200 bg-white font-cute font-bold text-sm text-[#3B5978] cursor-pointer transition-all hover:border-blush-300">
+                                        Tambah terus! 🥺
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="manja2" name="manja" value="Pas banget" class="hidden">
+                                    <label for="manja2" class="block text-center px-4 py-3 rounded-2xl border border-blush-200 bg-white font-cute font-bold text-sm text-[#3B5978] cursor-pointer transition-all hover:border-blush-300">
+                                        Pas banget ✨
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="manja3" name="manja" value="Bebas asal sama aku" class="hidden">
+                                    <label for="manja3" class="block text-center px-4 py-3 rounded-2xl border border-blush-200 bg-white font-cute font-bold text-sm text-[#3B5978] cursor-pointer transition-all hover:border-blush-300">
+                                        Bebas asal sama aku 💙
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q7: Textarea -->
+                        <div>
+                            <label for="qNextMonth" class="block font-cute font-bold text-[#1E3A5F] text-base mb-2">
+                                7. Satu hal apa yang paling pengen kamu lakuin bareng aku di bulan kedua nanti?
+                            </label>
+                            <textarea id="qNextMonth" name="nextMonth" rows="3" required
+                                placeholder="Date ideas atau hal seru yang pengen kita lakuin..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#1E3A5F] placeholder-[#94ADC4] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+                            <input type="range" id="ratingSlider" name="rating" min="1" max="10" value="10" class="cute-slider">
+                            <div class="flex justify-between text-xs text-[#A88E95] mt-2 font-medium">
+                                <span>1 (Biasa aja)</span>
+                                <span>10 (Best month!)</span>
+                            </div>
+                        </div>
+
+                        <!-- Q2: Textarea -->
+                        <div>
+                            <label for="qMoment" class="block font-cute font-bold text-[#4A373C] text-base mb-2">
+                                2. Momen apa selama sebulan ini yang paling bikin kamu senyum-senyum sendiri kalau diingat?
+                            </label>
+                            <textarea id="qMoment" name="moment" rows="3" required
+                                placeholder="Ceritain momen favorit kamu di sini..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#4A373C] placeholder-[#BFA8AE] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Q3: Input Text -->
+                        <div>
+                            <label for="qMetaphor" class="block font-cute font-bold text-[#4A373C] text-base mb-2">
+                                3. Kalau hubungan kita selama sebulan ini adalah sebuah lagu atau makanan, menurut kamu apa?
+                            </label>
+                            <input type="text" id="qMetaphor" name="metaphor" required
+                                placeholder="Contoh: Es krim stroberi / lagu cinta favorit..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#4A373C] placeholder-[#BFA8AE] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all">
+                        </div>
+
+                        <!-- Q4: Textarea -->
+                        <div>
+                            <label for="qLittleThing" class="block font-cute font-bold text-[#4A373C] text-base mb-2">
+                                4. Apa hal kecil dari aku yang paling kamu suka selama sebulan ini?
+                            </label>
+                            <textarea id="qLittleThing" name="littleThing" rows="3" required
+                                placeholder="Tulis hal kecil yang paling kamu suka ya..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#4A373C] placeholder-[#BFA8AE] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Q5: Textarea -->
+                        <div>
+                            <label for="qUncomfortable" class="block font-cute font-bold text-[#4A373C] text-base mb-2">
+                                5. Ada nggak sih hal yang bikin kamu ngerasa kurang nyaman, atau sesuatu yang pengen kamu bicarain biar ke depannya kita makin enak?
+                            </label>
+                            <textarea id="qUncomfortable" name="uncomfortable" rows="3" required
+                                placeholder="Boleh jujur banget, biar kita makin ngerti satu sama lain..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#4A373C] placeholder-[#BFA8AE] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Q6: Radio Pill Choices -->
+                        <div>
+                            <p class="block font-cute font-bold text-[#4A373C] text-base mb-3">
+                                6. Kira-kira, aku perlu tambahin porsi manja atau kurangin nih buat bulan depan?
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="radio-option">
+                                    <input type="radio" id="manja1" name="manja" value="Tambah terus!" class="hidden" checked>
+                                    <label for="manja1" class="block text-center px-4 py-3 rounded-2xl border border-blush-200 bg-white font-cute font-bold text-sm text-[#6A5056] cursor-pointer transition-all hover:border-blush-300">
+                                        Tambah terus! 🥺
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="manja2" name="manja" value="Pas banget" class="hidden">
+                                    <label for="manja2" class="block text-center px-4 py-3 rounded-2xl border border-blush-200 bg-white font-cute font-bold text-sm text-[#6A5056] cursor-pointer transition-all hover:border-blush-300">
+                                        Pas banget ✨
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="manja3" name="manja" value="Bebas asal sama aku" class="hidden">
+                                    <label for="manja3" class="block text-center px-4 py-3 rounded-2xl border border-blush-200 bg-white font-cute font-bold text-sm text-[#6A5056] cursor-pointer transition-all hover:border-blush-300">
+                                        Bebas asal sama aku 💖
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q7: Textarea -->
+                        <div>
+                            <label for="qNextMonth" class="block font-cute font-bold text-[#4A373C] text-base mb-2">
+                                7. Satu hal apa yang paling pengen kamu lakuin bareng aku di bulan kedua nanti?
+                            </label>
+                            <textarea id="qNextMonth" name="nextMonth" rows="3" required
+                                placeholder="Date ideas atau hal seru yang pengen kita lakuin..."
+                                class="w-full rounded-2xl border border-blush-200 bg-white/90 px-4 py-3 text-sm sm:text-base text-[#4A373C] placeholder-[#BFA8AE] focus:outline-none focus:ring-2 focus:ring-blush-300 focus:border-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit"
+                                class="w-full py-4 rounded-full bg-gradient-to-r from-blush-400 to-blush-500 text-white font-cute font-bold text-lg shadow-lg shadow-blush-300/50 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                                <span>Lihat Rangkuman Evaluasi</span>
+                                <span>💌</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- SECTION 3: SUMMARY / HASIL EVALUASI        -->
+            <!-- ========================================== -->
+            <section id="summarySection" class="hidden">
+                <div class="soft-card rounded-3xl p-7 sm:p-10">
+                    <!-- Celebration Header -->
+                    <div class="text-center mb-7">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-blush-100 flex items-center justify-center text-3xl animate-bounce">
+                            🎉
+                        </div>
+                        <p class="font-script text-4xl text-blush-500 mb-1 tracking-wide">
+                            Yeay! Terima Kasih Sayang
+                        </p>
+                        <h2 class="font-cute text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
+                            Rangkuman Evaluasi 1 Bulan
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#4B6B8A] mt-1">
+                            Kamu bisa screenshot atau salin jawaban ini buat dikirim ke aku ya!
+                        </p>
+                    </div>
+
+                    <!-- Answers Container -->
+                    <div id="summaryContent" class="space-y-4 bg-cream-50/90 border border-blush-100 rounded-2xl p-5 sm:p-6 text-sm sm:text-base mb-6">
+                        <!-- Summary items injected dynamically -->
+                    </div>
+
+                    <!-- Closing Message -->
+                    <div class="text-center bg-gradient-to-r from-blush-50 via-cream-100 to-blush-50 border border-blush-200 rounded-2xl p-5 mb-6">
+                        <p class="font-cute font-bold text-blush-500 text-base sm:text-lg leading-relaxed">
+                            "Happy 1st Month Anniversary! Mari kita lanjut ke bulan kedua dan seterusnya."
+                        </p>
+                        <p class="text-xs text-[#5B7A99] mt-1">Love you always 💙</p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button id="copyBtn" type="button"
+                            class="flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-blush-400 to-blush-500 text-white font-cute font-bold shadow-md shadow-blush-300/40 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <span>📋</span>
+                            <span>Salin Jawaban</span>
+                        </button>
+                        <button id="restartBtn" type="button"
+                            class="py-3.5 px-6 rounded-full bg-white text-[#3B5978] font-cute font-bold border border-blush-200 hover:bg-blush-50 transition-all">
+                            Ulangi dari Awal
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Hidden textarea for safe clipboard copy -->
+    <textarea id="clipboardBuffer" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        // ==========================================
+        // 1. DATA: 4 HEARTFELT STATEMENTS
+        // ==========================================
+        const statements = [
+            {
+                emoji: "🌈",
+                tag: "Tentang Kebahagiaan",
+                text: "Satu bulan ini rasanya cepat banget tapi penuh warna. Makasih ya udah jadi sumber bahagia aku selama 30 hari terakhir. Rasanya ringan dan nyaman banget jalanin hari-hari bareng kamu."
+            },
+            {
+                emoji: "🎧",
+                tag: "Tentang Dimengerti",
+                text: "Hal yang paling bikin aku tenang adalah kamu selalu ngerti aku, bahkan di saat aku sendiri bingung cara jelasin apa yang aku rasain. Makasih udah selalu jadi pendengar yang baik."
+            },
+            {
+                emoji: "🧸",
+                tag: "Dipersilakan Jadi Anak Kecil",
+                text: "Jujur, ini favorit aku banget. Di saat dunia nuntut kita buat selalu kuat dan dewasa, makasih udah ngasih ruang aman buat aku manja dan diperlakukan kayak anak kecil. I love being soft around you."
+            },
+            {
+                emoji: "💌",
+                tag: "Perasaan Diterima & Dibalas",
+                text: "Aku nggak pernah merasa sendirian atau ragu. Semua perasaan aku—yang senang sampai yang random—selalu kamu terima dengan baik. Dan yang paling penting, rasa sayang aku ke kamu selalu dibalas dengan porsi yang sama besarnya, bahkan lebih."
+            }
+        ];
+
+        // State
+        let currentCardIndex = 0;
+        let plainTextSummary = "";
+
+        // DOM Elements
+        const welcomeSection = document.getElementById('welcomeSection');
+        const statementsSection = document.getElementById('statementsSection');
+        const formSection = document.getElementById('formSection');
+        const summarySection = document.getElementById('summarySection');
+
+        const startBtn = document.getElementById('startBtn');
+        const prevCardBtn = document.getElementById('prevCardBtn');
+        const nextCardBtn = document.getElementById('nextCardBtn');
+        const backToStatementsBtn = document.getElementById('backToStatementsBtn');
+
+        const statementCard = document.getElementById('statementCard');
+        const cardEmoji = document.getElementById('cardEmoji');
+        const cardTag = document.getElementById('cardTag');
+        const cardText = document.getElementById('cardText');
+        const cardCounter = document.getElementById('cardCounter');
+        const statementProgress = document.getElementById('statementProgress');
+        const dotIndicators = document.getElementById('dotIndicators');
+
+        const ratingSlider = document.getElementById('ratingSlider');
+        const ratingValue = document.getElementById('ratingValue');
+        const ratingFeedback = document.getElementById('ratingFeedback');
+
+        const evaluationForm = document.getElementById('evaluationForm');
+        const summaryContent = document.getElementById('summaryContent');
+        const copyBtn = document.getElementById('copyBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // ==========================================
+        // 2. FLOATING HEARTS BACKGROUND
+        // ==========================================
+        function createFloatingHearts() {
+            const bg = document.getElementById('floatingBg');
+            const symbols = ['💙', '🩵', '✨', '☁️', '🤍', '🫧'];
+            const count = 16;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${14 + Math.random() * 18}px`;
+                el.style.animationDuration = `${12 + Math.random() * 14}s`;
+                el.style.animationDelay = `${Math.random() * 12}s`;
+                bg.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // 3. SECTION SWITCHER
+        // ==========================================
+        function showSection(sectionToShow) {
+            [welcomeSection, statementsSection, formSection, summarySection].forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('section-fade');
+            });
+            sectionToShow.classList.remove('hidden');
+            // Trigger reflow for animation restart
+            void sectionToShow.offsetWidth;
+            sectionToShow.classList.add('section-fade');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 4. STATEMENT CAROUSEL LOGIC
+        // ==========================================
+        function renderDots() {
+            dotIndicators.innerHTML = '';
+            statements.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `Kartu ${idx + 1}`);
+                dot.className = idx === currentCardIndex
+                    ? 'w-7 h-2.5 rounded-full bg-blush-500 transition-all duration-300'
+                    : 'w-2.5 h-2.5 rounded-full bg-blush-200 hover:bg-blush-300 transition-all duration-300';
+                dot.addEventListener('click', () => {
+                    currentCardIndex = idx;
+                    updateStatementCard();
+                });
+                dotIndicators.appendChild(dot);
+            });
+        }
+
+        function updateStatementCard() {
+            const item = statements[currentCardIndex];
+
+            // Retrigger card animation
+            statementCard.classList.remove('card-pop');
+            void statementCard.offsetWidth;
+            statementCard.classList.add('card-pop');
+
+            cardEmoji.textContent = item.emoji;
+            cardTag.textContent = item.tag;
+            cardText.textContent = `"${item.text}"`;
+            cardCounter.textContent = `${currentCardIndex + 1} / ${statements.length}`;
+            statementProgress.style.width = `${((currentCardIndex + 1) / statements.length) * 100}%`;
+
+            prevCardBtn.disabled = currentCardIndex === 0;
+            if (currentCardIndex === statements.length - 1) {
+                nextCardBtn.innerHTML = 'Lanjut ke Pertanyaan 💌';
+            } else {
+                nextCardBtn.innerHTML = 'Selanjutnya →';
+            }
+
+            renderDots();
+        }
+
+        // ==========================================
+        // 5. SLIDER LIVE FEEDBACK
+        // ==========================================
+        function getRatingFeedback(val) {
+            const num = parseInt(val, 10);
+            if (num <= 3) return { emoji: '🥺', label: 'Kita perbaiki bareng ya!' };
+            if (num <= 5) return { emoji: '😊', label: 'Lumayan, bisa makin seru!' };
+            if (num <= 7) return { emoji: '😌', label: 'Asyik dan nyaman banget!' };
+            if (num <= 9) return { emoji: '😍', label: 'Super happy bareng kamu!' };
+            return { emoji: '🥰', label: 'Seru banget pol!' };
+        }
+
+        ratingSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            ratingValue.textContent = val;
+            const fb = getRatingFeedback(val);
+            ratingFeedback.innerHTML = `<span>${fb.emoji}</span><span>${fb.label}</span>`;
+        });
+
+        // ==========================================
+        // 6. CELEBRATION CONFETTI
+        // ==========================================
+        function fireCelebration() {
+            try {
+                if (typeof confetti === 'function') {
+                    const colors = ['#38BDF8', '#0284C7', '#BAE6FD', '#E2E8F0', '#FFFFFF'];
+                    confetti({
+                        particleCount: 70,
+                        spread: 75,
+                        origin: { y: 0.65 },
+                        colors: colors
+                    });
+                    setTimeout(() => {
+                        confetti({
+                            particleCount: 45,
+                            angle: 60,
+                            spread: 55,
+                            origin: { x: 0 },
+                            colors: colors
+                        });
+                        confetti({
+                            particleCount: 45,
+                            angle: 120,
+                            spread: 55,
+                            origin: { x: 1 },
+                            colors: colors
+                        });
+                    }, 300);
+                }
+            } catch (err) {
+                console.log('Confetti skipped:', err);
+            }
+        }
+
+        // ==========================================
+        // 7. TOAST NOTIFICATION & COPY TO CLIPBOARD
+        // ==========================================
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function copySummaryText() {
+            const buffer = document.getElementById('clipboardBuffer');
+            buffer.value = plainTextSummary;
+            buffer.select();
+            buffer.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Jawaban disalin! Tinggal kirim ke WhatsApp 💕', '📋');
+            } catch (err) {
+                showToast('Gagal menyalin, silakan screenshot ya!', '🥺');
+            }
+        }
+
+        // Helper to safely escape HTML for summary display
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // ==========================================
+        // 8. FORM SUBMIT & SUMMARY RENDER
+        // ==========================================
+        evaluationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const rating = ratingSlider.value;
+            const fb = getRatingFeedback(rating);
+            const moment = document.getElementById('qMoment').value.trim();
+            const metaphor = document.getElementById('qMetaphor').value.trim();
+            const littleThing = document.getElementById('qLittleThing').value.trim();
+            const uncomfortable = document.getElementById('qUncomfortable').value.trim();
+            const manjaInput = document.querySelector('input[name="manja"]:checked');
+            const manja = manjaInput ? manjaInput.value : 'Tambah terus!';
+            const nextMonth = document.getElementById('qNextMonth').value.trim();
+
+            const items = [
+                { q: 'Skala Keseruan Bulan Pertama', a: `${rating}/10 ${fb.emoji} (${fb.label})` },
+                { q: 'Momen Paling Bikin Senyum', a: moment },
+                { q: 'Kalau Jadi Lagu / Makanan', a: metaphor },
+                { q: 'Hal Kecil Favorit dari Aku', a: littleThing },
+                { q: 'Catatan Biar Makin Nyaman', a: uncomfortable },
+                { q: 'Porsi Manja Bulan Depan', a: manja },
+                { q: 'Harapan / Rencana Bulan Kedua', a: nextMonth }
+            ];
+
+            // Build HTML summary
+            summaryContent.innerHTML = items.map(item => `
+                <div class="pb-3 border-b border-blush-100 last:border-b-0 last:pb-0">
+                    <p class="text-xs font-bold uppercase tracking-wide text-blush-500 mb-1">${escapeHtml(item.q)}</p>
+                    <p class="text-[#1E3A5F] font-medium whitespace-pre-line leading-relaxed">${escapeHtml(item.a)}</p>
+                </div>
+            `).join('');
+
+            // Build Plain Text for WhatsApp Copy
+            plainTextSummary = [
+                '💙 RANGKUMAN EVALUASI 1 BULAN KITA 💙',
+                '----------------------------------',
+                ...items.map((item, i) => `${i + 1}. ${item.q}:\n${item.a}\n`),
+                'Happy 1st Month Anniversary! Mari kita lanjut ke bulan kedua dan seterusnya. ☁️'
+            ].join('\n');
+
+            showSection(summarySection);
+            fireCelebration();
+        });
+
+        // ==========================================
+        // 9. EVENT LISTENERS
+        // ==========================================
+        startBtn.addEventListener('click', () => {
+            currentCardIndex = 0;
+            updateStatementCard();
+            showSection(statementsSection);
+        });
+
+        prevCardBtn.addEventListener('click', () => {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateStatementCard();
+            }
+        });
+
+        nextCardBtn.addEventListener('click', () => {
+            if (currentCardIndex < statements.length - 1) {
+                currentCardIndex++;
+                updateStatementCard();
+            } else {
+                showSection(formSection);
+            }
+        });
+
+        backToStatementsBtn.addEventListener('click', () => {
+            showSection(statementsSection);
+        });
+
+        copyBtn.addEventListener('click', copySummaryText);
+
+        restartBtn.addEventListener('click', () => {
+            evaluationForm.reset();
+            ratingSlider.value = 10;
+            ratingValue.textContent = '10';
+            ratingFeedback.innerHTML = '<span>🥰</span><span>Seru banget pol!</span>';
+            showSection(welcomeSection);
+        });
+
+        // Initialize background hearts on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
